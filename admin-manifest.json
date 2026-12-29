@@ -2,7 +2,7 @@
   "id": "aksu-market-admin-v1",
   "name": "Market Admin",
   "short_name": "Market Admin",
-  "start_url": "",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#ffffff",
