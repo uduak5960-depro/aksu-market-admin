@@ -180,7 +180,7 @@ var name=document.getElementById('fName').value.trim();var phone=document.getEle
 var btn=document.getElementById('saveBtn');btn.textContent="Uploading...";btn.disabled=true;
 try{
 var urls=[];
-for(var i=0;i<selectedFiles.length;i++){var file=selectedFiles[i];var ref=storage.ref('businesses/'+Date.now()+'_'+i+'_'+file.name);await ref.put(file);var u=await ref.getDownloadURL();urls.push(u);}
+for(var i=0;i<selectedFiles.length;i++){var file=selectedFiles[i];var formData=new FormData();formData.append('file',file);formData.append('upload_preset','aksu_upload');var res=await fetch('https://api.cloudinary.com/v1_1/jvfwwauv/image/upload',{method:'POST',body:formData});var data=await res.json();urls.push(data.secure_url);}
 await db.collection("businesses").add({name:name,owner:document.getElementById('fOwner').value.trim(),phone:phone,location:document.getElementById('fLocation').value.trim(),campus:selectedCampus,category:selectedCategory,description:document.getElementById('fDesc').value.trim(),price:document.getElementById('fPrice').value.trim(),imageUrl:urls[0]||"",imageUrls:urls,verified:document.getElementById('verifiedToggle').classList.contains('on'),createdAt:firebase.firestore.FieldValue.serverTimestamp()});
 msg.textContent="Saved! "+urls.length+" photos uploaded.";msg.style.display='block';msg.style.color='#16A34A';msg.style.fontWeight='800';clearForm();loadBusinesses();showTab('list');
 }catch(e){msg.textContent="Error: "+e.message;msg.style.display='block';msg.style.color='#DC2626';}
