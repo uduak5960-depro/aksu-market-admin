@@ -220,6 +220,18 @@ function deleteBusiness(id){if(confirm("Delete this business?")){db.collection("
     list.innerHTML = countHtml + orders.map(o=>'<div class="card" style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;align-items:center"><b>'+o.businessName+'</b><button class="del-btn" onclick="deleteOrder(\''+o.id+'\',this)">Delete ✕</button></div><p class="small" style="margin:4px 0">'+o.orderDetail+'</p><p class="small">Customer: '+o.customerName+' • '+o.customerPhone+'</p><p class="small">'+(o.createdAt?o.createdAt.toDate().toLocaleString():'')+'</p></div>').join('');
   });
   }
+  function showVisits(){
+  db.collection("stats").doc("visits").get().then(function(d){
+    if(d.exists){ document.getElementById("visitCount").textContent = d.data().total; }
+  });
+}
+function resetVisits(){
+  if(confirm("Clear visit count? E go turn back to 0.")){
+    db.collection("stats").doc("visits").set({total:0}).then(function(){
+      document.getElementById("visitCount").textContent = "0";
+    });
+  }
+}
 </script>
 </body>
 </html>
