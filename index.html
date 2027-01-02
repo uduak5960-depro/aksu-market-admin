@@ -226,11 +226,16 @@ function deleteBusiness(id){if(confirm("Delete this business?")){db.collection("
   });
 }
 function resetVisits(){
-  if(confirm("Clear visit count? E go turn back to 0.")){
-    db.collection("stats").doc("visits").set({total:0}).then(function(){
-      document.getElementById("visitCount").textContent = "0";
-    });
-  }
+  document.getElementById("resetPop").style.display = "flex";
+}
+function closeReset(){
+  document.getElementById("resetPop").style.display = "none";
+}
+function doReset(){
+  db.collection("stats").doc("visits").set({total:0}).then(function(){
+    document.getElementById("visitCount").textContent = "0";
+    closeReset();
+  });
 }
 </script>
 </body>
