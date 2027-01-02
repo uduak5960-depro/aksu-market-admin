@@ -238,5 +238,15 @@ function doReset(){
   });
 }
 </script>
+  <div id="resetPop" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:9999;align-items:center;justify-content:center;padding:20px;">
+  <div style="background:#fff;border-radius:18px;padding:20px;width:100%;max-width:320px;text-align:center;">
+    <b style="font-size:16px;">Reset Visitor Count?</b>
+    <p style="font-size:13px;color:#666;">This will reset the total visitors to 0. This action cannot be undone.</p>
+    <div style="display:flex;gap:10px;margin-top:16px;">
+      <button onclick="closeReset()" style="flex:1;padding:11px;border-radius:10px;background:#F1F5F9;font-weight:800;">Cancel</button>
+      <button onclick="doReset()" style="flex:1;padding:11px;border-radius:10px;background:#DC2626;color:#fff;font-weight:800;">Reset</button>
+    </div>
+  </div>
+  </div>
 </body>
 </html>
