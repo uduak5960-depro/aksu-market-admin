@@ -1,7 +1,7 @@
 {
-  "id": "aksu-market-admin-v1",
+  "id": "student-mart-admin-v1",
   "name": "Market Admin",
-  "short_name": "Market Admin",
+  "short_name": "Student Mart",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
